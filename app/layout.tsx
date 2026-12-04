@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { Suspense } from "react";
 import { CookieBanner } from "@/components/cookie-banner";
 import { MetaPixel } from "@/components/meta-pixel";
 import { CartProvider } from "@/lib/cart-context";
@@ -76,7 +77,10 @@ export default function RootLayout({
           </CartProvider>
         </RegionProvider>
         <CookieBanner />
-        <MetaPixel />
+        {/* It reads the query string, which static pages only have in the browser. */}
+        <Suspense fallback={null}>
+          <MetaPixel />
+        </Suspense>
         {process.env.NODE_ENV === "production" && <Analytics />}
         {/* Same live Chatway widget already running on toymakenterprise.co.uk
             (reusing the existing account/inbox, per the owner's choice) —
