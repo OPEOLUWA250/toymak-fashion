@@ -16,7 +16,9 @@ import { Order, PaymentGateway } from "@/lib/types";
 import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 import { isExpressAvailable } from "@/lib/shipping";
 
-type VerifyState = "loading" | "success" | "failed" | "error";
+// "thanks": opened without a payment reference (a bookmark, a shared link, Meta
+// checking the page). A plain thank-you, with no order details and no Purchase.
+type VerifyState = "loading" | "success" | "failed" | "error" | "thanks";
 type PaymentRef = { gateway: PaymentGateway; paymentId: string | null };
 
 const gatewayLabels: Record<PaymentGateway, string> = {
@@ -72,19 +74,13 @@ function CheckoutSuccessContent() {
   const [{ gateway, paymentId }] = useState(() => readPaymentRef(searchParams));
   const consent = useCookieConsent();
   const { clearCart } = useCart();
-  const [state, setState] = useState<VerifyState>("loading");
+  const [state, setState] = useState<VerifyState>(paymentId ? "loading" : "thanks");
   const [order, setOrder] = useState<Order | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const hasStarted = useRef(false);
 
   useEffect(() => {
-    if (!paymentId) {
-      setState("error");
-      setErrorMessage("No payment reference was found in the URL.");
-      return;
-    }
-
-    if (hasStarted.current) return;
+    if (!paymentId || hasStarted.current) return;
     hasStarted.current = true;
 
     const verifyUrl =
@@ -220,6 +216,42 @@ function CheckoutSuccessContent() {
     <main className="bg-white">
       <Header />
       <section className="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6 lg:px-8">
+        {state === "thanks" && (
+          <>
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <CheckCircle2 size={32} />
+            </span>
+            <h1 className="mt-6 text-3xl font-bold text-neutral">
+              Thank you for shopping with Toymak!
+            </h1>
+            <p className="mt-2 max-w-md text-sm leading-6 text-neutral/60">
+              If you&apos;ve just placed an order, your confirmation email has your order
+              number. With it and your email you can track your order at any time.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+              <Link
+                href="/track-order"
+                className="rounded-md bg-primary px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-opacity-90"
+              >
+                Track my order
+              </Link>
+              <Link
+                href="/shop"
+                className="rounded-md border border-neutral/15 px-6 py-3 text-center text-sm font-semibold text-neutral transition hover:border-primary/40"
+              >
+                Continue shopping
+              </Link>
+            </div>
+            <p className="mt-6 text-xs leading-5 text-neutral/50">
+              Can&apos;t find your confirmation email?{" "}
+              <Link href="/#contact" className="underline underline-offset-4 hover:text-primary">
+                Contact us
+              </Link>{" "}
+              and we&apos;ll help.
+            </p>
+          </>
+        )}
+
         {state === "loading" && (
           <>
             <Loader2 size={40} className="animate-spin text-primary" />
