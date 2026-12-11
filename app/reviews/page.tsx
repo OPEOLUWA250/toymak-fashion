@@ -10,7 +10,7 @@ export const revalidate = 3600;
 export const metadata = pageMetadata({
   title: "Customer Reviews",
   description:
-    "Read what Toymak Fashion customers say about our shapewear, waist trainers and bodysuits, from our website and TikTok Shop, and leave your own review.",
+    "Read what Toymak Fashion customers say about our shapewear, waist trainers and bodysuits, and leave your own review.",
   path: "/reviews",
 });
 
@@ -25,7 +25,7 @@ export default async function ReviewsPage() {
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-neutral md:text-5xl">Customer Reviews</h1>
           <p className="mx-auto mt-4 max-w-lg text-neutral/60">
-            What our customers say about shopping with Toymak, here and on our TikTok Shop.
+            What our customers say about shopping with Toymak.
           </p>
         </div>
       </section>

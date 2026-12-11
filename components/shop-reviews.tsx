@@ -102,11 +102,6 @@ function ReviewCard({ review }: { review: Review }) {
           <p className="truncate font-semibold text-neutral">{review.customer_name}</p>
           {review.location && <p className="text-sm text-neutral/55">{review.location}</p>}
         </div>
-        {review.source === "tiktok" && (
-          <span className="shrink-0 rounded-full bg-neutral/5 px-2.5 py-1 text-[11px] font-medium text-neutral/60">
-            TikTok Shop
-          </span>
-        )}
       </header>
 
       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -333,7 +328,7 @@ export function ShopReviews({ reviews }: { reviews: Review[] }) {
     () => (starFilter ? reviews.filter((review) => review.rating === starFilter) : reviews),
     [reviews, starFilter],
   );
-  const hasTikTok = reviews.some((review) => review.source === "tiktok");
+  const hasImported = reviews.some((review) => review.source === "tiktok");
 
   const filterBy = (stars: number | null) => {
     setStarFilter(stars);
@@ -357,10 +352,10 @@ export function ShopReviews({ reviews }: { reviews: Review[] }) {
             Write a review
           </button>
         )}
-        {hasTikTok && (
+        {hasImported && (
           <p className="text-xs leading-5 text-neutral/50">
-            Includes reviews left on our TikTok Shop, shown as they appear there. &ldquo;Verified purchase&rdquo; means the
-            order was confirmed by TikTok Shop or on this site.
+            Includes reviews left where customers bought from our other online shop, shown as they were written.
+            &ldquo;Verified purchase&rdquo; means the order was confirmed.
           </p>
         )}
       </div>
