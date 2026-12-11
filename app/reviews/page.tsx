@@ -3,6 +3,7 @@ import Footer from "@/components/footer";
 import { ShopReviews } from "@/components/shop-reviews";
 import { getAllApprovedReviews } from "@/lib/server/reviews";
 import { pageMetadata } from "@/lib/seo";
+import { toPublicReview } from "@/lib/reviews-utils";
 
 // Hourly, and at once when an admin approves or deletes a review (see adminRoute).
 export const revalidate = 3600;
@@ -15,7 +16,7 @@ export const metadata = pageMetadata({
 });
 
 export default async function ReviewsPage() {
-  const reviews = await getAllApprovedReviews();
+  const reviews = (await getAllApprovedReviews()).map(toPublicReview);
 
   return (
     <main className="bg-white">

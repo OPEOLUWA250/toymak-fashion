@@ -1,4 +1,4 @@
-import { Review, ReviewFit } from "./types";
+import { PublicReview, Review, ReviewFit } from "./types";
 
 export const FIT_LABELS: Record<ReviewFit, string> = {
   small: "Runs small",
@@ -23,6 +23,11 @@ export function summarizeReviews(reviews: Pick<Review, "rating">[]): ReviewSumma
   const stars: ReviewSummary["stars"] = [0, 0, 0, 0, 0];
   for (const review of reviews) stars[review.rating - 1] += 1;
   return { average: averageRating(reviews), count: reviews.length, stars };
+}
+
+/** What the public /reviews page is sent: no source label, only whether it came from another shop. */
+export function toPublicReview({ source, ...review }: Review): PublicReview {
+  return { ...review, imported: source !== "website" };
 }
 
 /** "Black, L" — whichever of the colour and size the reviewer bought is known. */

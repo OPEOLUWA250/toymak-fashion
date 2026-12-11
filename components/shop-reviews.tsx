@@ -2,7 +2,7 @@
 
 import { useId, useMemo, useState } from "react";
 import { BadgeCheck, Loader2, Star, X } from "lucide-react";
-import { Review } from "@/lib/types";
+import { PublicReview } from "@/lib/types";
 import { FIT_LABELS, reviewItemLabel, summarizeReviews, type ReviewSummary } from "@/lib/reviews-utils";
 
 const PAGE_SIZE = 8;
@@ -85,7 +85,7 @@ function Summary({
   );
 }
 
-function ReviewCard({ review }: { review: Review }) {
+function ReviewCard({ review }: { review: PublicReview }) {
   const item = reviewItemLabel(review);
   const initial = (Array.from(review.customer_name.trim())[0] ?? "?").toUpperCase();
 
@@ -318,7 +318,7 @@ function ReviewForm({ onClose }: { onClose: () => void }) {
 }
 
 /** Every approved review for the shop, with the form to add one. Used on /reviews. */
-export function ShopReviews({ reviews }: { reviews: Review[] }) {
+export function ShopReviews({ reviews }: { reviews: PublicReview[] }) {
   const [formOpen, setFormOpen] = useState(false);
   const [starFilter, setStarFilter] = useState<number | null>(null);
   const [visible, setVisible] = useState(PAGE_SIZE);
@@ -328,7 +328,7 @@ export function ShopReviews({ reviews }: { reviews: Review[] }) {
     () => (starFilter ? reviews.filter((review) => review.rating === starFilter) : reviews),
     [reviews, starFilter],
   );
-  const hasImported = reviews.some((review) => review.source === "tiktok");
+  const hasImported = reviews.some((review) => review.imported);
 
   const filterBy = (stars: number | null) => {
     setStarFilter(stars);

@@ -142,6 +142,9 @@ export interface Review {
   updated_at: Date
 }
 
+/** A review as sent to shoppers' browsers: the source label stays on the server. */
+export type PublicReview = Omit<Review, 'source'> & { imported: boolean }
+
 export interface DiscountCode {
   id: string
   code: string
